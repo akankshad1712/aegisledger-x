@@ -1,12 +1,10 @@
-# ◈ AEGISLEDGER X
-
-### FINANCIAL TRANSACTION INTEGRITY PLATFORM
-
 <p align="center">
-  <img src="https://img.shields.io/badge/AEGISLEDGER-X-0B1220?style=for-the-badge&labelColor=0B1220&color=06B6D4" alt="AegisLedger X" />
+  <a href="https://github.com/akankshad1712/aegisledger-x">
+    <img src="https://img.shields.io/badge/PROJECT-AEGISLEDGER%20X-0B1220?style=for-the-badge&labelColor=0B1220&color=22D3EE" alt="AegisLedger X project badge" />
+  </a>
   <img src="https://img.shields.io/badge/JAVA-17-F59E0B?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 17" />
-  <img src="https://img.shields.io/badge/SPRING_BOOT-Backend-22C55E?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
-  <img src="https://img.shields.io/badge/POSTGRESQL-Data_Layer-6366F1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/SPRING%20BOOT-Backend-22C55E?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/POSTGRESQL-Data%20Layer-6366F1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/DOCKER-Containers-38BDF8?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
 </p>
 
@@ -23,14 +21,46 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/akankshad1712/aegisledger-x">Explore Project</a>
-  &nbsp; ✦ &nbsp;
-  <a href="https://github.com/akankshad1712/aegisledger-x/issues">Issues</a>
-  &nbsp; ✦ &nbsp;
+  <a href="https://github.com/akankshad1712/aegisledger-x">Explore Repository</a>
+  &nbsp; ◈ &nbsp;
+  <a href="https://github.com/akankshad1712/aegisledger-x/issues">Report an Issue</a>
+  &nbsp; ◈ &nbsp;
   <a href="https://github.com/akankshad1712/aegisledger-x/actions">CI Workflows</a>
-  &nbsp; ✦ &nbsp;
+  &nbsp; ◈ &nbsp;
   <a href="https://github.com/akankshad1712">Developer Profile</a>
 </p>
+
+---
+
+## ◈ AT A GLANCE
+
+| **DOMAIN** | **ENGINEERING FOCUS** | **CORE STACK** |
+|:--|:--|:--|
+| FinTech / Financial Systems | Transaction workflows, idempotency, journal records, verification | Java 17 · Spring Boot · PostgreSQL |
+| Backend Architecture | Layered design, API boundaries, persistence | Spring Web · Spring Data JPA · Hibernate |
+| Data Lifecycle | Versioned schema evolution | PostgreSQL · Flyway |
+| Developer Workflow | Repeatable builds and container tooling | Maven · Docker · GitHub Actions |
+
+> [!IMPORTANT]
+> **Project integrity note:** this README distinguishes the current project foundation from future engineering goals. Verify implementation details, commands, endpoints, and CI status against the repository before treating them as completed capabilities.
+
+## ◈ NAVIGATION
+
+- [The Project](#-00--the-project)
+- [System Architecture](#-01--system-architecture)
+- [Capability Matrix](#-02--the-capability-matrix)
+- [Technology Ecosystem](#-03--technology-ecosystem)
+- [Financial Integrity Principles](#-04--financial-integrity-principles)
+- [Repository Blueprint](#-05--repository-blueprint)
+- [Quick Start](#-06--quick-start)
+- [API Documentation](#-07--api-documentation)
+- [Testing and Quality Engineering](#-08--testing--quality-engineering)
+- [Security and Reliability](#-09--security--reliability)
+- [Engineering Roadmap](#-10--advanced-engineering-roadmap)
+- [Engineering Trade-offs](#-11--engineering-trade-offs)
+- [Contributing](#-12--contributing)
+- [Developer Profile](#-13--developer-profile)
+- [Project Status](#-14--project-status)
 
 ---
 
@@ -466,6 +496,15 @@ docs/api-contract
 
 Focused on backend engineering, maintainable software design, transactional correctness, and reliable application development.
 
+<p align="left">
+  <a href="https://github.com/akankshad1712">
+    <img src="https://img.shields.io/badge/CONNECT-ON%20GITHUB-111827?style=for-the-badge&logo=github&logoColor=white" alt="Connect on GitHub" />
+  </a>
+  <a href="mailto:akankshadeshmukh651@gmail.com">
+    <img src="https://img.shields.io/badge/CONTACT-BY%20EMAIL-0891B2?style=for-the-badge&logo=gmail&logoColor=white" alt="Contact by email" />
+  </a>
+</p>
+
 | Contact | Destination |
 |---|---|
 | GitHub | [@akankshad1712](https://github.com/akankshad1712) |
@@ -476,7 +515,7 @@ Focused on backend engineering, maintainable software design, transactional corr
 
 ## ◈ 14 — PROJECT STATUS
 
-**Classification:** Evolving backend engineering portfolio project.
+**Project classification:** Evolving backend engineering portfolio project.
 
 AegisLedger X provides a foundation for demonstrating Java backend development, REST API organization, relational persistence, idempotency-oriented request handling, journal-entry records, verification workflows, and audit-oriented operations.
 
