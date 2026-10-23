@@ -1,271 +1,520 @@
-<div align="center">
-
 # ◈ AEGISLEDGER X
+### THE FINANCIAL TRANSACTION INTEGRITY ENGINE
 
-### Distributed Financial Transaction Integrity Lab
+<p align="center">
+  <strong>ENGINEERED FOR PRECISION. ARCHITECTED FOR RELIABILITY. BUILT FOR TRUST.</strong>
+</p>
 
-**Build for correctness. Test the failure. Verify the outcome.**
+<p align="center">
+  A Java-based financial backend engineering platform exploring transaction integrity, idempotent request handling, journal records, verification workflows, and auditable operations.
+</p>
 
-A Java backend portfolio project focused on financial transaction integrity, idempotent requests, double-entry journal records, audit history and invariant verification.
+<p align="center">
+  <a href="https://github.com/akankshad1712/aegisledger-x">
+    <img src="https://img.shields.io/badge/PROJECT-AEGISLEDGER%20X-101827?style=for-the-badge&logo=databricks&logoColor=7CFFCB" alt="AegisLedger X" />
+  </a>
+  <img src="https://img.shields.io/badge/JAVA-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 17" />
+  <img src="https://img.shields.io/badge/SPRING%20BOOT-Backend-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/POSTGRESQL-Data%20Layer-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+</p>
 
-[![Java 17](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com/)
-[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Maven](https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)](https://maven.apache.org/)
-[![JUnit 5](https://img.shields.io/badge/JUnit-5-25A162?style=for-the-badge&logo=junit5&logoColor=white)](https://junit.org/junit5/)
-
-**Created by Akanksha Deshmukh**  
-[akankshadeshmukh651@gmail.com](mailto:akankshadeshmukh651@gmail.com) · [GitHub](https://github.com/akankshad1712)
-
-</div>
+<p align="center">
+  <a href="https://github.com/akankshad1712/aegisledger-x">Repository</a>
+  &nbsp; ◆ &nbsp;
+  <a href="https://github.com/akankshad1712/aegisledger-x/issues">Issues</a>
+  &nbsp; ◆ &nbsp;
+  <a href="https://github.com/akankshad1712/aegisledger-x/actions">Build &amp; CI</a>
+  &nbsp; ◆ &nbsp;
+  <a href="https://github.com/akankshad1712">Developer Profile</a>
+</p>
 
 ---
 
-## ✦ What is AegisLedger X?
+## 00 — EXECUTIVE OVERVIEW
 
-AegisLedger X is a runnable Java/Spring Boot backend demonstrating a focused slice of financial transaction engineering. It accepts a transfer request, checks account and currency rules, persists the transaction and its debit/credit journal entries atomically, records an audit event, and exposes an endpoint that verifies journal balance.
+**AegisLedger X** is a backend engineering project focused on the foundations of trustworthy financial transaction processing.
 
-The project is intentionally honest about scope: the **core REST and database slice is implemented**, while Kafka-based processing, deterministic replay, fault injection and a frontend dashboard are future extensions rather than claimed features.
+It brings together Java, Spring Boot, PostgreSQL, and a layered application architecture to explore how financial operations can be represented, persisted, verified, and traced.
 
-## ◈ Implemented features
+Rather than treating a successful HTTP response as the definition of success, the project emphasizes the engineering questions behind reliable financial software:
 
-| Feature | What it does |
+- Can repeated requests be handled safely?
+- Can transaction-related records be inspected and verified?
+- Can application activity be traced across request processing?
+- Can database changes be applied consistently?
+- Can reliability guarantees be demonstrated through automated tests?
+
+> **Core philosophy:** Financial integrity is not a feature added at the end. It is an engineering property that must be designed, enforced, and verified.
+
+| PROJECT PROFILE | DETAILS |
 |---|---|
-| Transaction REST API | Create and retrieve demo transfer transactions |
-| Idempotency | Repeated identical requests return the original transaction; conflicting reuse is rejected |
-| Double-entry journal | Writes one debit and one credit entry for each accepted transfer |
-| Atomic persistence | Transaction, journal entries and audit event use one database transaction |
-| Account/currency checks | Requires existing source and destination accounts with matching currencies |
-| Verification endpoint | Checks expected journal count and equality of total debits and credits |
-| Audit timeline | Exposes the transaction's recorded audit events |
-| Correlation IDs | Accepts or generates `X-Correlation-Id` and returns it in the response |
-| Database migrations | Flyway manages the PostgreSQL schema |
-| Automated tests | Integration tests cover balanced posting and idempotency behaviour |
-| Container setup | Docker Compose starts PostgreSQL and the API |
-| CI workflow | GitHub Actions runs Maven build and tests |
+| Project name | AegisLedger X |
+| Engineering domain | Financial Systems / Backend Engineering |
+| Application type | Java REST backend |
+| Primary language | Java 17 |
+| Framework | Spring Boot |
+| Persistence | Spring Data JPA / Hibernate |
+| Database | PostgreSQL |
+| Database migrations | Flyway |
+| Build ecosystem | Maven |
+| Container tooling | Docker |
+| CI automation | GitHub Actions workflow |
+| Architecture | Layered application architecture |
+| Primary objective | Transaction integrity, traceability, maintainability |
+| Repository | [akankshad1712/aegisledger-x](https://github.com/akankshad1712/aegisledger-x) |
 
-## ◈ Architecture
+---
+
+## 01 — THE ENGINEERING VISION
+
+### From API functionality to financial correctness
+
+Financial backend systems need explicit business rules, controlled state changes, reliable persistence, and observable behavior.
+
+AegisLedger X establishes a foundation for investigating those concerns through a structured application rather than a collection of disconnected endpoints.
+
+| Engineering challenge | Design direction |
+|---|---|
+| Duplicate client requests | Idempotency-oriented request handling |
+| Transaction traceability | Transaction and journal-entry records |
+| Data inspection | Verification-oriented operations |
+| Operational investigation | Correlation identifiers and audit events |
+| Schema evolution | Versioned Flyway migrations |
+| Maintainable backend code | Separation of API, service, and persistence responsibilities |
+| Reproducible development | Maven and Docker-based tooling |
+
+**Scope clarification:** These are the project's implemented foundations and design directions, not a claim that every production-grade financial guarantee is already enforced.
+
+---
+
+## 02 — SYSTEM ARCHITECTURE
+
+### High-level application design
 
 ```mermaid
-flowchart LR
-    C["REST Client"] --> API["Spring Boot API"]
-    API --> S["Transaction Service"]
-    S --> DB[("PostgreSQL")]
-    S --> J["Journal Entries"]
-    S --> A["Audit Events"]
-    S --> V["Invariant Verification"]
-    DB --> F["Flyway Migrations"]
-    API --> O["Actuator Health"]
+flowchart TB
+    CLIENT["Client Applications"]
+    EDGE["HTTP Request Processing"]
+    API["REST Controllers"]
+    SERVICE["Business Service Layer"]
+
+    IDEM["Idempotency Checks"]
+    TXN["Transaction Operations"]
+    JOURNAL["Journal Entry Operations"]
+    VERIFY["Verification Workflow"]
+    AUDIT["Audit Event Recording"]
+
+    REPO["Spring Data JPA"]
+    DB[("PostgreSQL")]
+    FLYWAY["Flyway Migrations"]
+
+    CLIENT --> EDGE
+    EDGE --> API
+    API --> SERVICE
+
+    SERVICE --> IDEM
+    SERVICE --> TXN
+    SERVICE --> JOURNAL
+    SERVICE --> VERIFY
+    SERVICE --> AUDIT
+
+    IDEM --> REPO
+    TXN --> REPO
+    JOURNAL --> REPO
+    VERIFY --> REPO
+    AUDIT --> REPO
+
+    REPO --> DB
+    FLYWAY --> DB
 ```
 
-### Stack
+### Architectural responsibility matrix
 
-- **Java 17** — application language.
-- **Spring Boot 3.3** — REST API, validation and application configuration.
-- **Spring Data JPA / Hibernate** — persistence mapping.
-- **PostgreSQL 16** — durable relational database.
-- **Flyway** — schema migration.
-- **JUnit 5 and AssertJ** — automated tests.
-- **H2** — isolated test database profile.
-- **Docker / Docker Compose** — local runtime.
-- **GitHub Actions** — CI workflow.
-- **Spring Boot Actuator** — health endpoint.
+| Component | Responsibility | Engineering value |
+|---|---|---|
+| HTTP processing | Handle incoming requests and correlation information | Request traceability |
+| REST controllers | Expose application operations over HTTP | Clear API boundary |
+| Service layer | Coordinate business workflows | Separation of concerns |
+| Idempotency checks | Detect repeated request identifiers | Duplicate-processing protection, subject to implementation guarantees |
+| Transaction operations | Handle transaction-related application logic | Structured transaction workflows |
+| Journal-entry operations | Maintain journal-related records | Financial record traceability |
+| Verification workflow | Inspect transaction-related consistency | Integrity investigation |
+| Audit event recording | Capture application-level activity | Operational visibility |
+| JPA repositories | Abstract relational persistence | Maintainable data access |
+| PostgreSQL | Store application data | Durable relational persistence |
+| Flyway | Version database schema changes | Reproducible schema evolution |
 
-## ✦ Quick start
+### Architectural boundary
 
-### Requirements
+AegisLedger X is currently a layered backend foundation—not a fully distributed banking platform.
 
-Install JDK 17+, Maven 3.9+, Docker and Docker Compose.
+Distributed messaging, a transactional outbox, automated reconciliation, and recovery orchestration belong to the advanced engineering roadmap until implemented and verified.
 
-### Option A — run everything with Docker
+---
 
-```bash
-cp .env.example .env
-docker compose up --build
+## 03 — TECHNOLOGY & ENGINEERING STACK
+
+| Technology | Role in the system | Why it matters |
+|---|---|---|
+| Java 17 | Application language | Type safety and modern Java capabilities |
+| Spring Boot | Backend framework | Application configuration and service development |
+| Spring Web | HTTP and REST integration | API development |
+| Spring Data JPA | Persistence abstraction | Repository-oriented data access |
+| Hibernate | ORM implementation | Object-relational mapping |
+| PostgreSQL | Relational database | Transactional data storage |
+| Flyway | Schema migrations | Controlled database evolution |
+| Maven | Build and dependency management | Reproducible project builds |
+| Docker | Container tooling | Consistent development environments |
+| GitHub Actions | Workflow automation | Build and verification automation |
+
+---
+
+## 04 — FEATURE MATRIX
+
+| Capability | Current project scope | Production-grade next step |
+|---|---|---|
+| REST backend | Implemented foundation | API contract and integration verification |
+| Account operations | Implemented foundation | Authorization and domain invariant enforcement |
+| Transaction operations | Implemented foundation | Atomic state transitions and concurrency testing |
+| Idempotency | Duplicate-request checks | Unique constraints, concurrent-request safety, replay semantics |
+| Journal entries | Journal-related records | Enforced balanced posting and immutable ledger rules |
+| Transaction verification | Verification-oriented workflow | Reconciliation and integrity reporting |
+| Audit events | Application-level event recording | Restricted access and tamper-evident storage |
+| Correlation IDs | Request correlation support | End-to-end observability |
+| Database migrations | Flyway configuration | Tested migration and rollback procedures |
+| Docker | Container configuration | Reproducible deployment and health checks |
+| CI workflow | GitHub Actions configuration | Verified build, tests, and quality gates |
+
+**Interpretation:** A feature's existence does not automatically establish its correctness under concurrent requests, partial failures, or production load.
+
+---
+
+## 05 — TRANSACTION INTEGRITY MODEL
+
+A reliable financial backend should enforce explicit invariants.
+
+### Core invariants to establish
+
+| Invariant | Expected behavior |
+|---|---|
+| Valid transaction | Reject invalid or incomplete transaction input |
+| Idempotency | Repeated requests with the same key follow defined replay semantics |
+| Atomicity | Related financial records commit or roll back together |
+| Ledger balance | Every posted accounting transaction satisfies debit-credit equality |
+| Auditability | Important operations produce traceable records |
+| Data integrity | Database constraints protect critical relationships and values |
+| Concurrency safety | Simultaneous requests cannot violate financial invariants |
+| Recovery safety | Retries and failures do not silently duplicate financial effects |
+
+### Example accounting invariant
+
+For a properly implemented double-entry ledger:
+
+\[
+\sum \text{Debits} = \sum \text{Credits}
+\]
+
+The equation is a design requirement for the advanced ledger implementation—not a claim that the current project already enforces balanced posting.
+
+### Why this matters
+
+Financial correctness requires more than validating input at the API layer. Important invariants should be enforced at the appropriate service and database boundaries and demonstrated with tests.
+
+---
+
+## 06 — REQUEST LIFECYCLE
+
+The following sequence illustrates the intended lifecycle of a transaction request. Exact implementation behavior should be verified against the current service and controller code.
+
+```mermaid
+sequenceDiagram
+    actor Client
+    participant API as REST API
+    participant Service as Service Layer
+    participant DB as PostgreSQL
+
+    Client->>API: Submit transaction request
+    API->>Service: Validate and delegate
+    Service->>DB: Check request identifier
+    DB-->>Service: Existing or new request state
+
+    alt Request already processed
+        Service-->>API: Apply defined duplicate-request behavior
+    else New request
+        Service->>DB: Persist transaction-related records
+        DB-->>Service: Persistence result
+        Service-->>API: Return operation result
+    end
+
+    API-->>Client: HTTP response
 ```
 
-API base URL: `http://localhost:8080`
+This sequence is a conceptual workflow. A robust implementation must make the duplicate check and financial state change safe under concurrent requests, normally through appropriate transactional boundaries and database constraints.
 
-Health check: `http://localhost:8080/actuator/health`
+---
 
-> The default credentials are for local development only. Change them before exposing the service anywhere beyond your own machine.
+## 07 — REPOSITORY STRUCTURE
 
-### Option B — run the API locally
+```text
+aegisledger-x/
+├── .github/
+│   └── workflows/              # GitHub Actions workflows
+├── docs/
+│   └── assets/                 # Documentation and visual concepts
+├── src/
+│   ├── main/
+│   │   ├── java/               # Application source code
+│   │   └── resources/
+│   │       └── db/
+│   │           └── migration/  # Flyway migrations
+│   └── test/
+│       └── java/               # Automated tests, where present
+├── Dockerfile
+├── docker-compose.yml
+├── pom.xml
+├── .gitignore
+└── README.md
+```
 
-Start PostgreSQL first, create a database and user matching your environment, then set variables:
+The tree is illustrative. Retain only paths that actually exist in the repository, and update it when the project structure changes.
+
+---
+
+## 08 — LOCAL DEVELOPMENT
+
+### Prerequisites
+
+| Tool | Requirement |
+|---|---|
+| JDK | Java 17 |
+| Maven | Project wrapper or compatible Maven installation |
+| PostgreSQL | Compatible with the configured database driver |
+| Git | For repository version control |
+| Docker | Optional, if using the container configuration |
+
+### Step 1 — Clone
 
 ```bash
-export DB_HOST=localhost
-export DB_PORT=5432
-export DB_NAME=aegisledger
-export DB_USER=aegisledger
-export DB_PASSWORD=change-me-local-only
-mvn clean verify
+git clone https://github.com/akankshad1712/aegisledger-x.git
+cd aegisledger-x
+```
+
+### Step 2 — Configure the database
+
+Create a local PostgreSQL database and configure the application using its supported database properties or environment variables.
+
+Example values:
+
+```env
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/aegisledger
+SPRING_DATASOURCE_USERNAME=postgres
+SPRING_DATASOURCE_PASSWORD=change-me
+```
+
+Check `application.properties` or `application.yml` before relying on these variable names. Do not commit real passwords or production credentials.
+
+### Step 3 — Run the application
+
+If the Maven wrapper exists:
+
+**Windows PowerShell**
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+**macOS / Linux**
+
+```bash
+./mvnw spring-boot:run
+```
+
+Alternatively, with Maven installed:
+
+```bash
 mvn spring-boot:run
 ```
 
-The Flyway migration creates the schema and three synthetic USD demo accounts.
-
-## ◈ Try the API
-
-### 1. List demo accounts
+### Step 4 — Build and test
 
 ```bash
-curl http://localhost:8080/api/v1/accounts
+mvn clean package
+mvn test
 ```
 
-### 2. Create a transfer
-
-```bash
-curl -X POST http://localhost:8080/api/v1/transactions \
-  -H 'Content-Type: application/json' \
-  -H 'X-Correlation-Id: portfolio-demo-001' \
-  -d '{
-    "idempotencyKey": "portfolio-demo-key-001",
-    "sourceAccountId": "10000000-0000-0000-0000-000000000001",
-    "destinationAccountId": "10000000-0000-0000-0000-000000000002",
-    "amount": 125.50,
-    "currency": "USD",
-    "description": "Synthetic portfolio demonstration"
-  }'
-```
-
-Save the returned transaction `id` for the next requests.
-
-### 3. Inspect the journal, verification and timeline
-
-```bash
-curl http://localhost:8080/api/v1/transactions/<TRANSACTION_UUID>/journal
-curl http://localhost:8080/api/v1/transactions/<TRANSACTION_UUID>/verification
-curl http://localhost:8080/api/v1/transactions/<TRANSACTION_UUID>/timeline
-```
-
-### API reference
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/api/v1/accounts` | List synthetic demo accounts |
-| `POST` | `/api/v1/transactions` | Create or idempotently retrieve a transfer |
-| `GET` | `/api/v1/transactions/{id}` | Retrieve a transaction |
-| `GET` | `/api/v1/transactions/{id}/journal` | Retrieve journal entries |
-| `GET` | `/api/v1/transactions/{id}/timeline` | Retrieve audit timeline |
-| `GET` | `/api/v1/transactions/{id}/verification` | Verify journal invariants |
-| `GET` | `/actuator/health` | Application health |
-
-## ✦ Example verification response
-
-```json
-{
-  "transactionId": "generated-transaction-uuid",
-  "valid": true,
-  "journalEntryCount": 2,
-  "totalDebits": "125.50",
-  "totalCredits": "125.50",
-  "findings": []
-}
-```
-
-The UUID above is illustrative. A running application returns actual generated IDs.
-
-## ◈ Run tests
-
-```bash
-mvn clean verify
-```
-
-The integration tests use H2 so the core transaction tests can run without a local PostgreSQL instance. PostgreSQL-specific migration and runtime behaviour should also be tested in Docker before a release.
-
-## ◈ Repository map
-
-```text
-src/main/java/dev/akanksha/aegisledger/
-├── api/          # REST controllers, request/response models, error handling
-├── config/       # Correlation ID filter
-├── domain/       # JPA entities and transaction status
-├── repository/   # Spring Data repositories
-└── service/      # Transaction posting and invariant verification
-
-src/main/resources/
-├── application.yml
-├── logback-spring.xml
-└── db/migration/ # PostgreSQL schema and demo accounts
-
-src/test/
-└── java/         # Integration tests
-
-docs/
-├── architecture.md
-├── invariants.md
-└── api-examples.md
-```
-
-## ✦ Current scope and next engineering milestones
-
-The implemented version is a functional portfolio foundation, not a production banking system. These are **not yet implemented**:
-
-- Kafka event streaming and transactional outbox publisher.
-- Balance availability, holds, reversals and settlement.
-- Distributed recovery coordinator and deterministic replay.
-- Fault-injection engine and model-based testing.
-- Authentication/authorization and a hardened security configuration.
-- React/TypeScript investigation dashboard.
-- Reproducible load testing and published benchmark reports.
-
-These should be added in deliberate increments with tests and updated documentation. Do not claim them on a resume until they are implemented and verified.
-
-## ◈ Security and responsible use
-
-- Uses synthetic demo accounts only.
-- Not affiliated with or endorsed by Citi or any financial institution.
-- Not intended for real money, real customer data or production banking use.
-- Change local demo credentials before exposing services.
-- Review security, access control, monitoring, resilience and deployment settings before any public deployment.
-
-## ✦ About
-
-**Akanksha Deshmukh**  
-Java Backend Development · Financial Systems Engineering
-
-- Email: [akankshadeshmukh651@gmail.com](mailto:akankshadeshmukh651@gmail.com)
-- GitHub: [akankshad1712](https://github.com/akankshad1712)
-
-*Build deliberately. Test the invariants. Document the evidence.*
+Use the actual command output and GitHub Actions run to confirm build and test status.
 
 ---
 
-<div align="center">
+## 09 — API DOCUMENTATION
 
-**AEGISLEDGER X** · *A financial integrity engineering portfolio*
+AegisLedger X provides transaction-oriented and account-oriented backend functionality. Document the actual route mappings and DTO schemas from the current source code.
 
-</div>
+| API domain | Purpose |
+|---|---|
+| Accounts | Account-related operations |
+| Transactions | Transaction-related workflows |
+| Journal entries | Journal record operations, where exposed |
+| Verification | Transaction verification, where exposed |
+| Audit events | Audit record access, where exposed |
 
-## ◈ Portfolio positioning — read before publishing
+### API contract checklist
 
-This repository is a **working backend foundation**, not a production banking system. It is designed to be extended through explicit engineering milestones. Do not describe Kafka, distributed sagas, a fraud ML model, multi-region failover, or the dashboard mockup as implemented capabilities unless you build and test them.
+- [ ] Document exact HTTP methods and route paths.
+- [ ] Document request and response schemas.
+- [ ] Specify validation rules and error responses.
+- [ ] Define idempotency-key scope and replay behavior.
+- [ ] Document authentication and authorization requirements.
+- [ ] Add OpenAPI documentation if configured.
+- [ ] Add contract tests for critical endpoints.
 
-### Engineering roadmap
+Do not publish example endpoints as working routes until they have been checked against the implementation.
 
-| Milestone | Engineering objective | Evidence to publish |
+---
+
+## 10 — RELIABILITY, SECURITY & OBSERVABILITY
+
+| Engineering area | Required controls for a mature system |
+|---|---|
+| Input validation | Explicit constraints and meaningful validation errors |
+| Authentication | Verified identity and secure credential handling |
+| Authorization | Least-privilege access to financial operations |
+| Database integrity | Foreign keys, unique constraints, and suitable check constraints |
+| Transaction safety | Correct transactional boundaries and rollback behavior |
+| Idempotency | Atomic duplicate prevention and documented replay semantics |
+| Observability | Structured logs, metrics, and trace correlation |
+| Sensitive information | Redaction of secrets and confidential financial data |
+| Operational resilience | Bounded retries, timeouts, and failure handling |
+| Deployment | Configuration separation, health checks, and secret management |
+
+These controls are a target checklist. Only describe an item as implemented after verifying the code and its behavior.
+
+---
+
+## 11 — ADVANCED ENGINEERING ROADMAP
+
+| Priority | Milestone | Completion evidence |
 |---|---|---|
-| M1 — Integrity core *(included)* | REST transfer API, persistence, idempotency, journal records, audit trail, invariant verification | Integration tests and API examples |
-| M2 — Concurrency hardening | Account-level locking, concurrent duplicate-request tests, balance reservation and insufficient-funds rules | Reproducible race-condition tests |
-| M3 — Reliable event delivery | Transactional outbox, event schema/versioning, retry policy and dead-letter handling | Outbox migration, worker, failure tests |
-| M4 — Reconciliation & replay | Immutable ledger checks, reconciliation reports, deterministic replay from stored events | Sample mismatch report and replay tests |
-| M5 — Risk controls | Configurable velocity/amount rules, explainable risk decisions and audit evidence | Rule tests and decision traces |
-| M6 — Operations | Metrics, structured logs, trace propagation, dashboards and alert thresholds | Local observability stack and runbook |
-| M7 — Delivery quality | API contract tests, load tests, threat model, dependency scanning and CI gates | CI reports and documented limits |
+| P0 | Establish automated test baseline | Reproducible passing test suite |
+| P0 | Enforce atomic transaction boundaries | Integration tests for commit and rollback |
+| P0 | Make idempotency concurrency-safe | Parallel duplicate-request tests |
+| P0 | Enforce balanced ledger posting | Tests proving debit-credit invariants |
+| P1 | Add transactional outbox | Atomic persistence and event-publication tests |
+| P1 | Implement reconciliation workflows | Reproducible mismatch detection |
+| P1 | Add authentication and role-based authorization | Security and access-control tests |
+| P1 | Improve structured observability | Correlated logs and actionable metrics |
+| P2 | Add resilience and recovery workflows | Retry, timeout, and failure-injection tests |
+| P2 | Publish an OpenAPI contract | Validated API specification |
+| P2 | Add load and concurrency testing | Measured throughput and correctness results |
+| P3 | Explore risk-scoring integrations | Evaluated models and documented limitations |
+| P3 | Build an operations dashboard | Live data integration and monitoring views |
 
-### Dashboard concept
+### Recommended next milestone
 
-The file [`docs/assets/aegisledger-dashboard-concept.png`](docs/assets/aegisledger-dashboard-concept.png) is a visual design concept for a future UI. It is **not** a screenshot of a running frontend, and its figures are illustrative. The current deliverable is the backend API described above.
+**Build and prove a concurrency-safe ledger posting workflow.**
 
-### Before you push to GitHub
+1. Define transaction and account invariants.
+2. Enforce required database constraints.
+3. Make related writes atomic.
+4. Define idempotency behavior for simultaneous requests.
+5. Write integration and concurrency tests.
+6. Verify results against PostgreSQL.
+7. Publish test evidence in the repository.
 
-1. Run `mvn clean verify` and fix any failing tests in your environment.
-2. Run `docker compose up --build` and check `/actuator/health`.
-3. Test the API examples in `docs/api-examples.md`.
-4. Replace local-only credentials and review `.env` handling; never commit secrets.
-5. Add screenshots only after a real UI exists, and label mockups as concepts.
-6. Keep the README's implemented/planned distinction accurate as the code evolves.
+This milestone will provide stronger engineering evidence than adding architectural buzzwords without working implementations.
 
-**Important:** This project is a portfolio learning system using synthetic data. It is not certified for real-money movement, regulated financial services, or production banking workloads.
+---
+
+## 12 — TESTING STRATEGY
+
+| Test layer | Objective | Example evidence |
+|---|---|---|
+| Unit tests | Validate individual business rules | Deterministic service tests |
+| Repository tests | Verify persistence and constraints | Database-backed repository tests |
+| Integration tests | Verify service-to-database behavior | Successful and failed transaction workflows |
+| Idempotency tests | Verify repeated-request behavior | Same-key replay tests |
+| Concurrency tests | Protect invariants under parallel requests | Concurrent request test results |
+| Ledger tests | Validate accounting rules | Debit-credit balance assertions |
+| Failure tests | Verify rollback and recovery behavior | Injected persistence failures |
+| API tests | Validate external contract | Request, response, and error assertions |
+
+**Quality rule:** Publish test counts, coverage percentages, build badges, and performance figures only when they come from actual measurements.
+
+---
+
+## 13 — ENGINEERING DECISIONS
+
+| Decision | Rationale | Trade-off |
+|---|---|---|
+| Java 17 | Strong typing and established backend ecosystem | Requires runtime compatibility |
+| Spring Boot | Mature application and dependency ecosystem | Requires deliberate configuration and layering |
+| PostgreSQL | Relational integrity and transactional capabilities | Requires thoughtful schema and query design |
+| JPA/Hibernate | Structured persistence abstraction | Requires awareness of query and transaction behavior |
+| Flyway | Explicit schema evolution | Migration changes require careful review |
+| Layered architecture | Clear separation of responsibilities | Can become unnecessarily verbose without discipline |
+| Incremental hardening | Prioritizes correctness before complexity | Advanced capabilities arrive in deliberate stages |
+
+---
+
+## 14 — CONTRIBUTION GUIDELINES
+
+Contributions and constructive architecture feedback are welcome.
+
+1. Fork the repository.
+2. Create a focused feature branch.
+3. Make the smallest coherent change.
+4. Add tests for changed behavior.
+5. Document API and database changes.
+6. Run the build and test suite.
+7. Open a pull request with implementation and verification details.
+
+Example branch names:
+
+```text
+feature/concurrency-safe-idempotency
+feature/ledger-reconciliation
+test/transaction-rollback
+docs/api-contract
+```
+
+---
+
+## 15 — DEVELOPER PROFILE
+
+### Akanksha Deshmukh
+
+**Java Backend Development · Spring Boot · REST APIs · PostgreSQL**
+
+Focused on backend engineering, maintainable software design, transactional correctness, and the fundamentals of reliable financial applications.
+
+| Contact | Link |
+|---|---|
+| GitHub profile | [github.com/akankshad1712](https://github.com/akankshad1712) |
+| Email | [akankshadeshmukh651@gmail.com](mailto:akankshadeshmukh651@gmail.com) |
+| Featured project | [AegisLedger X repository](https://github.com/akankshad1712/aegisledger-x) |
+
+---
+
+## 16 — PROJECT STATUS & SCOPE
+
+**Project classification:** Evolving backend engineering portfolio project.
+
+AegisLedger X provides a foundation for demonstrating Java backend development, REST API organization, relational persistence, idempotency-oriented handling, journal-entry records, verification workflows, and audit-oriented operations.
+
+Production readiness would require additional implementation and verification of security controls, accounting invariants, concurrency guarantees, resilience, monitoring, and operational procedures.
+
+This project is an independent portfolio project. It is not a banking product, payment processor, or certified financial platform.
+
+---
+
+<p align="center">
+  <strong>AEGISLEDGER X</strong>
+</p>
+
+<p align="center">
+  <em>Integrity is engineered. Trust is earned.</em>
+</p>
+
+<p align="center">
+  <sub>Java 17 · Spring Boot · PostgreSQL · Built for engineering growth</sub>
+</p>
